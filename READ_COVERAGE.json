@@ -1,0 +1,68 @@
+{
+ "paper": {
+  "title": "Dataset Condensation with Distribution Matching",
+  "version": "arXiv 2110.04181v3",
+  "url": "https://arxiv.org/abs/2110.04181",
+  "pdf_sha256": "2f17d905944aa489e396292f9a2827add8eb9a1c51b91deda6fab5598702f569"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "2 Methodology (2.1 to 2.4, Algorithm 1)",
+  "3.1 Experimental Settings",
+  "3.2 Comparison with prior methods (Table 1, Figure 2)",
+  "4 Conclusion"
+ ],
+ "pages_total": 13,
+ "pages_read": 6,
+ "pages_skimmed": 7,
+ "figures_total": 7,
+ "figures_inspected": [
+  "Figure 1 (caption)",
+  "Figure 2 (page 5 rendered as image)",
+  "Table 1 (page 6 rendered as image and LaTeX source)"
+ ],
+ "code": {
+  "repo": "https://github.com/VICO-UoE/DatasetCondensation",
+  "commit": "53f63a672eab9ade02aabe6432706ef56f317d64",
+  "license": "MIT",
+  "files_read": [
+   {
+    "path": "main_DM.py",
+    "lines": 217
+   },
+   {
+    "path": "utils.py (get_dataset, epoch, evaluate_synset)",
+    "lines": 80
+   },
+   {
+    "path": "networks.py (ConvNet header)",
+    "lines": 5
+   },
+   {
+    "path": "requirements.txt",
+    "lines": 4
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "main.py",
+   "reason": "gradient matching path, not reproduced"
+  },
+  {
+   "path": "CL_DM.py",
+   "reason": "continual learning, not reproduced"
+  },
+  {
+   "path": "pages 7 to 13",
+   "reason": "skimmed: cross-architecture, ablation, continual learning, NAS, references, appendix"
+  }
+ ],
+ "open_questions": [
+  "main_DM.py keeps the default DSA strategy with flip on MNIST; does the paper's MNIST number use flip?",
+  "Augmentation seeds come from time.time(), so runs are not bit-reproducible; the rerun needs a tolerance.",
+  "The conclusion on page 8 was read but page 8 is counted as skimmed because Figures 5 to 7 and Table 5 on it were not inspected."
+ ]
+}

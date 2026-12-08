@@ -1,0 +1,27 @@
+{
+ "pairs": [
+  {"name": "light text on page", "fg": "#1d2228", "bg": "#f5f6f4", "kind": "text"},
+  {"name": "light text on surface", "fg": "#1d2228", "bg": "#ffffff", "kind": "text"},
+  {"name": "light secondary on page", "fg": "#444b55", "bg": "#f5f6f4", "kind": "text"},
+  {"name": "light secondary on surface", "fg": "#444b55", "bg": "#ffffff", "kind": "text"},
+  {"name": "light muted on page", "fg": "#5b626c", "bg": "#f5f6f4", "kind": "text"},
+  {"name": "light muted on surface", "fg": "#5b626c", "bg": "#ffffff", "kind": "text"},
+  {"name": "light accent ink on page", "fg": "#203860", "bg": "#f5f6f4", "kind": "text"},
+  {"name": "light accent ink on surface", "fg": "#203860", "bg": "#ffffff", "kind": "text"},
+  {"name": "light white on accent button", "fg": "#ffffff", "bg": "#203860", "kind": "text"},
+  {"name": "light text on margin band", "fg": "#1d2228", "bg": "#dde3ec", "kind": "text"},
+  {"name": "light accent on margin band", "fg": "#203860", "bg": "#dde3ec", "kind": "ui"},
+  {"name": "light chart dots on surface", "fg": "#5b626c", "bg": "#ffffff", "kind": "ui"},
+  {"name": "dark text on page", "fg": "#e6e8eb", "bg": "#14171c", "kind": "text"},
+  {"name": "dark text on surface", "fg": "#e6e8eb", "bg": "#1c2027", "kind": "text"},
+  {"name": "dark secondary on surface", "fg": "#b8bec7", "bg": "#1c2027", "kind": "text"},
+  {"name": "dark muted on page", "fg": "#9aa1ab", "bg": "#14171c", "kind": "text"},
+  {"name": "dark muted on surface", "fg": "#9aa1ab", "bg": "#1c2027", "kind": "text"},
+  {"name": "dark accent on page", "fg": "#a9bde3", "bg": "#14171c", "kind": "text"},
+  {"name": "dark accent on surface", "fg": "#a9bde3", "bg": "#1c2027", "kind": "text"},
+  {"name": "dark page on accent button", "fg": "#14171c", "bg": "#a9bde3", "kind": "text"},
+  {"name": "dark text on margin band", "fg": "#e6e8eb", "bg": "#2a3444", "kind": "text"},
+  {"name": "dark accent on margin band", "fg": "#a9bde3", "bg": "#2a3444", "kind": "ui"},
+  {"name": "dark chart dots on surface", "fg": "#9aa1ab", "bg": "#1c2027", "kind": "ui"}
+ ]
+}

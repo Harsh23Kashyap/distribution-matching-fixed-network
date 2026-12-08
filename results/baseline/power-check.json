@@ -1,0 +1,28 @@
+{
+ "seeds": [
+  0,
+  1
+ ],
+ "random_mean_per_seed": [
+  54.580000000000005,
+  57.03000000000001
+ ],
+ "dm_mean_per_seed": [
+  81.75000000000001,
+  83.2
+ ],
+ "gap_per_seed": [
+  27.17000000000001,
+  26.169999999999995
+ ],
+ "dm_within_seed_sd_of_nets": [
+  1.6140012391568943,
+  0.9905806378079492
+ ],
+ "dm_between_seed_sd": 1.025304832720486,
+ "sd_seed_used": 1.025304832720486,
+ "sd_paired_diff": 1.4499999999999889,
+ "mde_points": 3.0,
+ "n_seeds_needed_normal_approx_plus1": 3,
+ "baseline_ordering_resolved": true
+}

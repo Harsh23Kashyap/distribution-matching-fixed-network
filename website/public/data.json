@@ -1,0 +1,771 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Across 8 condensation seeds, a new random network at every iteration beat one fixed random network by a mean of 0.86 accuracy points (95 % interval 0.55 to 1.17).",
+   "display_values": [
+    "8",
+    "0.86",
+    "95",
+    "0.55",
+    "1.17"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The fresh arm scored higher on 8 of 8 seeds.",
+   "display_values": [
+    "8"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The registered target was a gap of at least 3.0 points; it was missed, and the interval lies inside the plus or minus 2.5 point equivalence margin, so the registered verdict is a tie.",
+   "display_values": [
+    "3.0",
+    "2.5"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "The paper's method under our reduced budget reached 86.69 % mean accuracy; the fixed-network arm reached 85.83 %, on 8,000 MNIST test images with 5 evaluation networks per seed.",
+   "display_values": [
+    "86.69",
+    "85.83",
+    "8,000",
+    "5"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Under 5 held-out probe networks, the fixed arm's images sat further from real class means by 3.46 (95 % interval 3.11 to 3.81).",
+   "display_values": [
+    "5",
+    "3.46",
+    "95",
+    "3.11",
+    "3.81"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The fixed arm reached the lower matching loss on its own network on 8 of 8 seeds.",
+   "display_values": [
+    "8"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "A reduced replication gave distribution matching 81.8 % and 83.2 % against 54.6 % and 57.0 % for random real images, on 2 seeds and 2,000 test images; the paper reports 89.7 % against 64.9 %.",
+   "display_values": [
+    "81.8",
+    "83.2",
+    "54.6",
+    "57.0",
+    "2",
+    "2,000",
+    "89.7",
+    "64.9"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "A separately written validator passed 65 of 65 checks and rejected 8 of 8 planted corruptions.",
+   "display_values": [
+    "65",
+    "8"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "A clean rerun of 1 of 8 cohort seeds matched the original bit for bit on 10 of 10 accuracies.",
+   "display_values": [
+    "1",
+    "8",
+    "10"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "The budget was reduced: 200 of 20,000 iterations, 64 of 256 real images per class, 5 of 20 evaluation networks, 300 of 1000 epochs, MNIST with 1 image per class only.",
+   "display_values": [
+    "200",
+    "20,000",
+    "64",
+    "256",
+    "5",
+    "20",
+    "300",
+    "1000",
+    "1"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "Not run: the paper's full settings, 10 and 50 images per class, CIFAR10, and a rerun of the other 7 seeds.",
+   "display_values": [
+    "10",
+    "50",
+    "7"
+   ]
+  }
+ ],
+ "primary": {
+  "n": 8,
+  "mean": 0.8590624999999967,
+  "ci95": [
+   0.5489651860404472,
+   1.1691598139595463
+  ],
+  "seeds_d_positive": 8,
+  "target": 3.0,
+  "verdict": "tie within +/-2.5 points"
+ },
+ "margin": 2.5,
+ "control_fresh_mean_acc": 86.6921875,
+ "fixed_mean_acc": 85.833125,
+ "mechanism": {
+  "n": 8,
+  "mean": 3.4605920028686525,
+  "ci95": [
+   3.112228710757599,
+   3.808955294979706
+  ]
+ },
+ "seeds": [
+  {
+   "seed": 100,
+   "d": 1.1600000000000108,
+   "h": 3.7818109130859376,
+   "iterations": 200,
+   "eval_nets": 5,
+   "arms": {
+    "fresh": {
+     "acc": [
+      87.6375,
+      88.1875,
+      86.175,
+      86.1875,
+      87.6375
+     ],
+     "mean_acc": 87.165,
+     "heldout_distance": 21.324164428710937,
+     "final_loss": 21.084136962890625,
+     "loss_log": [
+      {
+       "it": 0,
+       "loss": 88.73699951171875
+      },
+      {
+       "it": 50,
+       "loss": 21.87999572753906
+      },
+      {
+       "it": 100,
+       "loss": 19.863853454589844
+      },
+      {
+       "it": 150,
+       "loss": 21.253140258789063
+      },
+      {
+       "it": 199,
+       "loss": 21.084136962890625
+      }
+     ]
+    },
+    "fixed": {
+     "acc": [
+      86.65,
+      86.1375,
+      85.5375,
+      86.075,
+      85.625
+     ],
+     "mean_acc": 86.005,
+     "heldout_distance": 25.105975341796874,
+     "final_loss": 19.94981994628906,
+     "loss_log": [
+      {
+       "it": 0,
+       "loss": 86.02722778320313
+      },
+      {
+       "it": 50,
+       "loss": 22.32002410888672
+      },
+      {
+       "it": 100,
+       "loss": 19.863812255859376
+      },
+      {
+       "it": 150,
+       "loss": 16.345216369628908
+      },
+      {
+       "it": 199,
+       "loss": 19.94981994628906
+      }
+     ]
+    }
+   },
+   "source": "results/extension/seed100.json"
+  },
+  {
+   "seed": 101,
+   "d": 1.0524999999999949,
+   "h": 3.7258044433593724,
+   "iterations": 200,
+   "eval_nets": 5,
+   "arms": {
+    "fresh": {
+     "acc": [
+      86.825,
+      86.025,
+      86.0,
+      87.3875,
+      86.8125
+     ],
+     "mean_acc": 86.61,
+     "heldout_distance": 21.50253356933594,
+     "final_loss": 21.737641906738283,
+     "loss_log": [
+      {
+       "it": 0,
+       "loss": 90.50258178710938
+      },
+      {
+       "it": 50,
+       "loss": 23.757669067382814
+      },
+      {
+       "it": 100,
+       "loss": 22.126820373535157
+      },
+      {
+       "it": 150,
+       "loss": 24.666725158691406
+      },
+      {
+       "it": 199,
+       "loss": 21.737641906738283
+      }
+     ]
+    },
+    "fixed": {
+     "acc": [
+      85.225,
+      86.0875,
+      85.325,
+      86.0125,
+      85.1375
+     ],
+     "mean_acc": 85.5575,
+     "heldout_distance": 25.228338012695314,
+     "final_loss": 16.11497802734375,
+     "loss_log": [
+      {
+       "it": 0,
+       "loss": 93.60448608398437
+      },
+      {
+       "it": 50,
+       "loss": 21.84605712890625
+      },
+      {
+       "it": 100,
+       "loss": 17.645440673828126
+      },
+      {
+       "it": 150,
+       "loss": 19.513336181640625
+      },
+      {
+       "it": 199,
+       "loss": 16.11497802734375
+      }
+     ]
+    }
+   },
+   "source": "results/extension/seed101.json"
+  },
+  {
+   "seed": 102,
+   "d": 0.4024999999999892,
+   "h": 3.148682861328126,
+   "iterations": 200,
+   "eval_nets": 5,
+   "arms": {
+    "fresh": {
+     "acc": [
+      87.65,
+      87.1,
+      85.7875,
+      87.125,
+      88.6
+     ],
+     "mean_acc": 87.2525,
+     "heldout_distance": 21.4080810546875,
+     "final_loss": 23.295974731445312,
+     "loss_log": [
+      {
+       "it": 0,
+       "loss": 74.743505859375
+      },
+      {
+       "it": 50,
+       "loss": 23.725790405273436
+      },
+      {
+       "it": 100,
+       "loss": 22.567417907714844
+      },
+      {
+       "it": 150,
+       "loss": 19.302259826660155
+      },
+      {
+       "it": 199,
+       "loss": 23.295974731445312
+      }
+     ]
+    },
+    "fixed": {
+     "acc": [
+      86.6125,
+      88.175,
+      85.4875,
+      86.1875,
+      87.7875
+     ],
+     "mean_acc": 86.85000000000001,
+     "heldout_distance": 24.556763916015626,
+     "final_loss": 17.15916748046875,
+     "loss_log": [
+      {
+       "it": 0,
+       "loss": 83.6801025390625
+      },
+      {
+       "it": 50,
+       "loss": 17.31836700439453
+      },
+      {
+       "it": 100,
+       "loss": 18.20855712890625
+      },
+      {
+       "it": 150,
+       "loss": 17.98066101074219
+      },
+      {
+       "it": 199,
+       "loss": 17.15916748046875
+      }
+     ]
+    }
+   },
+   "source": "results/extension/seed102.json"
+  },
+  {
+   "seed": 103,
+   "d": 0.9025000000000034,
+   "h": 3.084874572753904,
+   "iterations": 200,
+   "eval_nets": 5,
+   "arms": {
+    "fresh": {
+     "acc": [
+      88.2125,
+      87.325,
+      86.8875,
+      85.5625,
+      85.825
+     ],
+     "mean_acc": 86.7625,
+     "heldout_distance": 21.813712768554687,
+     "final_loss": 21.882504272460938,
+     "loss_log": [
+      {
+       "it": 0,
+       "loss": 62.940948486328125
+      },
+      {
+       "it": 50,
+       "loss": 21.730419921875
+      },
+      {
+       "it": 100,
+       "loss": 21.84967803955078
+      },
+      {
+       "it": 150,
+       "loss": 20.123280334472657
+      },
+      {
+       "it": 199,
+       "loss": 21.882504272460938
+      }
+     ]
+    },
+    "fixed": {
+     "acc": [
+      86.525,
+      86.0125,
+      86.875,
+      85.0,
+      84.8875
+     ],
+     "mean_acc": 85.86,
+     "heldout_distance": 24.89858734130859,
+     "final_loss": 18.14725341796875,
+     "loss_log": [
+      {
+       "it": 0,
+       "loss": 62.3571044921875
+      },
+      {
+       "it": 50,
+       "loss": 18.556040954589843
+      },
+      {
+       "it": 100,
+       "loss": 16.858413696289062
+      },
+      {
+       "it": 150,
+       "loss": 16.75390167236328
+      },
+      {
+       "it": 199,
+       "loss": 18.14725341796875
+      }
+     ]
+    }
+   },
+   "source": "results/extension/seed103.json"
+  },
+  {
+   "seed": 104,
+   "d": 1.207499999999996,
+   "h": 4.051331787109376,
+   "iterations": 200,
+   "eval_nets": 5,
+   "arms": {
+    "fresh": {
+     "acc": [
+      86.5625,
+      87.375,
+      86.2875,
+      87.2375,
+      87.5375
+     ],
+     "mean_acc": 87.0,
+     "heldout_distance": 21.426034240722657,
+     "final_loss": 21.013714599609376,
+     "loss_log": [
+      {
+       "it": 0,
+       "loss": 94.069775390625
+      },
+      {
+       "it": 50,
+       "loss": 24.39252471923828
+      },
+      {
+       "it": 100,
+       "loss": 22.063916015625
+      },
+      {
+       "it": 150,
+       "loss": 21.77657470703125
+      },
+      {
+       "it": 199,
+       "loss": 21.013714599609376
+      }
+     ]
+    },
+    "fixed": {
+     "acc": [
+      85.1625,
+      86.5,
+      85.7875,
+      85.5875,
+      85.925
+     ],
+     "mean_acc": 85.7925,
+     "heldout_distance": 25.477366027832034,
+     "final_loss": 17.63306579589844,
+     "loss_log": [
+      {
+       "it": 0,
+       "loss": 100.56303100585937
+      },
+      {
+       "it": 50,
+       "loss": 21.08747253417969
+      },
+      {
+       "it": 100,
+       "loss": 20.68841552734375
+      },
+      {
+       "it": 150,
+       "loss": 20.385169982910156
+      },
+      {
+       "it": 199,
+       "loss": 17.63306579589844
+      }
+     ]
+    }
+   },
+   "source": "results/extension/seed104.json"
+  },
+  {
+   "seed": 105,
+   "d": 0.24499999999999034,
+   "h": 2.916218566894532,
+   "iterations": 200,
+   "eval_nets": 5,
+   "arms": {
+    "fresh": {
+     "acc": [
+      86.325,
+      86.65,
+      87.1375,
+      87.2375,
+      84.3875
+     ],
+     "mean_acc": 86.3475,
+     "heldout_distance": 21.517641601562502,
+     "final_loss": 23.30608215332031,
+     "loss_log": [
+      {
+       "it": 0,
+       "loss": 72.7018310546875
+      },
+      {
+       "it": 50,
+       "loss": 20.477464294433595
+      },
+      {
+       "it": 100,
+       "loss": 23.60527648925781
+      },
+      {
+       "it": 150,
+       "loss": 20.804647827148436
+      },
+      {
+       "it": 199,
+       "loss": 23.30608215332031
+      }
+     ]
+    },
+    "fixed": {
+     "acc": [
+      85.875,
+      86.625,
+      87.0,
+      87.1375,
+      83.875
+     ],
+     "mean_acc": 86.1025,
+     "heldout_distance": 24.433860168457034,
+     "final_loss": 17.275390625,
+     "loss_log": [
+      {
+       "it": 0,
+       "loss": 76.470703125
+      },
+      {
+       "it": 50,
+       "loss": 18.848043823242186
+      },
+      {
+       "it": 100,
+       "loss": 18.671148681640624
+      },
+      {
+       "it": 150,
+       "loss": 16.482147216796875
+      },
+      {
+       "it": 199,
+       "loss": 17.275390625
+      }
+     ]
+    }
+   },
+   "source": "results/extension/seed105.json"
+  },
+  {
+   "seed": 106,
+   "d": 1.1850000000000023,
+   "h": 3.7678607177734413,
+   "iterations": 200,
+   "eval_nets": 5,
+   "arms": {
+    "fresh": {
+     "acc": [
+      87.025,
+      85.3,
+      86.3625,
+      86.375,
+      85.2625
+     ],
+     "mean_acc": 86.065,
+     "heldout_distance": 21.399367370605468,
+     "final_loss": 23.638755798339844,
+     "loss_log": [
+      {
+       "it": 0,
+       "loss": 76.03355712890625
+      },
+      {
+       "it": 50,
+       "loss": 23.066543579101562
+      },
+      {
+       "it": 100,
+       "loss": 20.663577270507812
+      },
+      {
+       "it": 150,
+       "loss": 21.9783447265625
+      },
+      {
+       "it": 199,
+       "loss": 23.638755798339844
+      }
+     ]
+    },
+    "fixed": {
+     "acc": [
+      85.1375,
+      84.325,
+      85.025,
+      85.5,
+      84.4125
+     ],
+     "mean_acc": 84.88,
+     "heldout_distance": 25.16722808837891,
+     "final_loss": 16.04186248779297,
+     "loss_log": [
+      {
+       "it": 0,
+       "loss": 88.74608154296875
+      },
+      {
+       "it": 50,
+       "loss": 20.599659729003907
+      },
+      {
+       "it": 100,
+       "loss": 16.680482482910158
+      },
+      {
+       "it": 150,
+       "loss": 18.60462341308594
+      },
+      {
+       "it": 199,
+       "loss": 16.04186248779297
+      }
+     ]
+    }
+   },
+   "source": "results/extension/seed106.json"
+  },
+  {
+   "seed": 107,
+   "d": 0.7174999999999869,
+   "h": 3.2081521606445307,
+   "iterations": 200,
+   "eval_nets": 5,
+   "arms": {
+    "fresh": {
+     "acc": [
+      85.5625,
+      87.0625,
+      87.1125,
+      87.275,
+      84.6625
+     ],
+     "mean_acc": 86.335,
+     "heldout_distance": 21.228017578124998,
+     "final_loss": 19.055453491210937,
+     "loss_log": [
+      {
+       "it": 0,
+       "loss": 55.518994140625
+      },
+      {
+       "it": 50,
+       "loss": 22.08909912109375
+      },
+      {
+       "it": 100,
+       "loss": 21.435044860839845
+      },
+      {
+       "it": 150,
+       "loss": 21.89991149902344
+      },
+      {
+       "it": 199,
+       "loss": 19.055453491210937
+      }
+     ]
+    },
+    "fixed": {
+     "acc": [
+      84.3125,
+      86.4,
+      86.5375,
+      86.275,
+      84.5625
+     ],
+     "mean_acc": 85.6175,
+     "heldout_distance": 24.43616973876953,
+     "final_loss": 14.899058532714843,
+     "loss_log": [
+      {
+       "it": 0,
+       "loss": 63.964990234375
+      },
+      {
+       "it": 50,
+       "loss": 16.339015197753906
+      },
+      {
+       "it": 100,
+       "loss": 15.977159118652343
+      },
+      {
+       "it": 150,
+       "loss": 16.77550506591797
+      },
+      {
+       "it": 199,
+       "loss": 14.899058532714843
+      }
+     ]
+    }
+   },
+   "source": "results/extension/seed107.json"
+  }
+ ],
+ "evidence_claims": [
+  "C1",
+  "C2",
+  "C4",
+  "C5",
+  "C6"
+ ],
+ "data_sha256": "7a7997be48e4cca2088c030e93705bec85a23bf37c8653d4aceb6b44cb2baef7"
+}

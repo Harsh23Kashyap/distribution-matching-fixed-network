@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Distribution matching with a fixed or a fresh random network</title>
+  <meta name="description" content="A reduced reproduction of Dataset Condensation with Distribution Matching on MNIST, and a test of whether a new random network at every iteration matters.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="wordmark">Distribution matching, one image per digit</p>
+    <nav aria-label="Sections">
+      <a href="#paper">Paper</a>
+      <a href="#study">Our study</a>
+      <a href="#bench">Seed bench</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="question">
+      <div class="hero-text">
+        <h1 id="question">Does distribution matching need a new random network at every step?</h1>
+        <p class="lede">Distribution matching shrinks a training set to a few synthetic images by making their average features match the real images' average features under randomly initialised networks. The paper draws a new random network at every iteration. We asked how much that choice matters on MNIST with one synthetic image per digit.</p>
+        <dl class="verdict pair-list">
+          <div>
+            <dt>The paper, full budget</dt>
+            <dd>89.7 % test accuracy against 64.9 % for random real images (Table 1, MNIST, 1 image per class)</dd>
+          </div>
+          <div>
+            <dt>Our extension, reduced budget</dt>
+            <dd>A fresh network each iteration beat one fixed network by <strong class="ink figure">0.86</strong> points on average across 8 seeds (95 % interval 0.55 to 1.17). That is inside the 2.5 point margin, so the registered verdict is a tie.</dd>
+          </div>
+          <div>
+            <dt>Control, same reduced budget</dt>
+            <dd>The paper's method (fresh network) reached 86.69 %; the fixed network reached 85.83 %, on 8,000 test images with 5 evaluation networks per seed</dd>
+          </div>
+        </dl>
+        <p class="actions"><a class="button primary" href="#bench">Open the seed bench</a></p>
+      </div>
+      <aside class="form-card" aria-labelledby="saved-title">
+        <h2 id="saved-title" class="form-title">Saved case: the clean rerun seed</h2>
+        <div id="saved-case" class="saved-case" aria-busy="true"><dl class="form-fields">
+          <div><dt>Seed</dt><dd><span class="comb"><span class="boxes" aria-hidden="true"><span>&nbsp;</span><span>&nbsp;</span><span>&nbsp;</span></span></span></dd></div>
+          <div><dt>Fresh network, mean of 5</dt><dd><span class="comb"><span class="boxes" aria-hidden="true"><span>&nbsp;</span><span>&nbsp;</span><span>&nbsp;</span><span>&nbsp;</span><span>&nbsp;</span></span></span> %</dd></div>
+          <div><dt>Fixed network, mean of 5</dt><dd><span class="comb"><span class="boxes" aria-hidden="true"><span>&nbsp;</span><span>&nbsp;</span><span>&nbsp;</span><span>&nbsp;</span><span>&nbsp;</span></span></span> %</dd></div>
+          <div><dt>Gap, fresh minus fixed</dt><dd class="ink"><span class="comb"><span class="boxes" aria-hidden="true"><span>&nbsp;</span><span>&nbsp;</span><span>&nbsp;</span><span>&nbsp;</span><span>&nbsp;</span></span></span> points</dd></div>
+        </dl></div>
+        <p class="note">This seed was rerun from scratch and matched bit for bit on 10 of 10 accuracies.</p>
+      </aside>
+    </section>
+
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded. The file may be missing or damaged, or the connection dropped.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+
+    <div id="app" hidden>
+      <div class="halves">
+        <section id="paper" class="half" aria-labelledby="paper-h">
+          <h2 id="paper-h">The paper: full budget, MNIST and other datasets</h2>
+          <p>Zhao and Bilen, Dataset Condensation with Distribution Matching (WACV 2023). Instead of matching training gradients, the method matches the mean embedding of each class's synthetic images to the mean embedding of real images of that class. The embedding comes from a randomly initialised network that is never trained, and a new one is drawn every iteration, which makes each step cheap.</p>
+          <p>On MNIST with 1 synthetic image per class the paper reports 89.7 % accuracy for a network trained on the 10 synthetic images, against 64.9 % for 10 randomly chosen real images. Its full setting uses 20,000 iterations, 256 real images per class per iteration and 20 evaluation networks.</p>
+        </section>
+        <section id="study" class="half" aria-labelledby="study-h">
+          <h2 id="study-h">Our study: reduced budget, MNIST, 1 image per class</h2>
+          <h3>Reproduction on 2 development seeds</h3>
+          <p>With 200 of 20,000 iterations, 64 of 256 real images per class, 5 of 20 evaluation networks and 300 of 1000 training epochs, distribution matching reached 81.8 % and 83.2 % against 54.6 % and 57.0 % for random real images, on 2 seeds and 2,000 test images. The ordering matches the paper; both numbers sit lower, as expected at this budget.</p>
+          <h3>Extension on 8 held-out seeds</h3>
+          <p>We condensed each seed twice from the same starting images: once with a fresh random network every iteration (the paper's method), once with one random network held fixed. The fresh arm scored higher on 8 of 8 seeds, by 0.86 points on average. The registered target was a gap of at least 3.0 points, and it was missed.</p>
+          <p>The fixed arm fit its own network better: it ended with the lower matching loss on 8 of 8 seeds. Under 5 held-out probe networks its images sat further from the real class means, by 3.46 (95 % interval 3.11 to 3.81). It generalises worse to unseen networks, yet loses less than a point of accuracy.</p>
+        </section>
+      </div>
+
+      <section class="chart-section" aria-labelledby="chart-h">
+        <h2 id="chart-h">Extension result: gap per seed, reduced budget, 8 seeds</h2>
+        <p class="muted">Fresh minus fixed test accuracy in points. Shaded: the plus or minus 2.5 point equivalence margin. Dashed: the 3.0 point target. Ink bar: mean and 95 % interval. The ringed dot is the seed open in the bench.</p>
+        <figure id="chart" class="chart" role="img" aria-labelledby="chart-h"></figure>
+        <p id="chart-text" class="muted"></p>
+      </section>
+
+      <section id="bench" class="bench" aria-labelledby="bench-h">
+        <h2 id="bench-h">Seed bench: one condensation seed, both arms</h2>
+        <p class="muted">Each seed is one condensation run per arm from the same 10 real starting images, scored by the same 5 evaluation networks on 8,000 test images. Values come from the per-seed records that claims C1, C2 and C6 cite.</p>
+        <div class="bench-grid">
+          <div class="seed-list" role="group" aria-label="Choose a seed" id="seed-list"></div>
+          <div class="seed-form" id="seed-form" aria-live="polite"></div>
+        </div>
+        <div class="bench-tools">
+          <label for="compare">Compare with
+            <select id="compare"></select>
+          </label>
+          <div id="compare-out" class="compare-out" aria-live="polite"></div>
+        </div>
+        <div class="steps">
+          <h3>Matching loss over the run, selected seed</h3>
+          <p class="muted">The loss was logged at 5 points during condensation. Step through them to see both arms side by side.</p>
+          <div class="step-controls">
+            <button id="play" type="button">Play</button>
+            <button id="pause" type="button">Pause</button>
+            <button id="reset" type="button">Reset</button>
+            <span id="playstate" class="muted">paused</span>
+          </div>
+          <div id="step-out" class="step-out"></div>
+        </div>
+        <div class="export-row">
+          <button id="export" type="button" class="button primary">Export this comparison</button>
+          <p class="muted">Downloads a JSON record with the package version, the data hash and the claim ids. Check it with <code>python3 website/tools/check_export.py file.json</code>.</p>
+        </div>
+      </section>
+
+      <section class="disclosures" aria-labelledby="more-h">
+        <h2 id="more-h">Methods, limits and evidence</h2>
+        <details>
+          <summary>Methods</summary>
+          <p>Our runner wraps the authors' released ConvNet and augmentation code. Each condensation seed starts from 10 real images, one per digit. Both arms use the same seeds, starting images, evaluation networks and test images (indices 2,000 to the end of the test set, 8,000 images). The analysis plan, the target and the margin were sealed before the extension ran.</p>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <ul>
+            <li>Reduced budget: 200 of 20,000 iterations, 64 of 256 real images per class, 5 of 20 evaluation networks, 300 of 1000 epochs. The fixed network's cost could be larger or smaller at full scale.</li>
+            <li>MNIST with 1 image per class only. Not run: the paper's full settings, 10 and 50 images per class, CIFAR10, and a rerun of the other 7 seeds.</li>
+            <li>8 seeds; the interval treats the seed as the independent unit.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Evidence and checks</summary>
+          <ul>
+            <li>A separately written validator passed 65 of 65 checks and rejected 8 of 8 planted corruptions.</li>
+            <li>A clean rerun of 1 of 8 cohort seeds matched the original bit for bit on 10 of 10 accuracies.</li>
+            <li>Every number on this page comes from claims.json or the per-seed records it cites; the build refuses to run if the validation failed or a result file changed.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: <a href="https://arxiv.org/abs/2110.04181">Zhao and Bilen, Dataset Condensation with Distribution Matching, arXiv</a>.</li>
+            <li>Code: <a href="https://github.com/VICO-UoE/DatasetCondensation">VICO-UoE DatasetCondensation</a>, MIT License; two of its files are copied unchanged.</li>
+            <li>Data: <a href="http://yann.lecun.com/exdb/mnist/">MNIST</a>; the page states no license.</li>
+            <li>Design review used the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Dataset Condensation with Distribution Matching (Zhao and Bilen); not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

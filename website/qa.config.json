@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["dm-resample-bench"],
+  "steps": [
+    {"name": "choose seed 105", "actions": [{"click": "[data-seed='105']"}], "expect": [{"text": ["#seed-title", "Seed 105"]}, {"count": ["[aria-pressed='true']", 1]}]},
+    {"name": "compare with seed 104", "actions": [{"select": ["#compare", "104"]}], "expect": [{"text": ["#compare-out", "seed 104"]}]},
+    {"name": "step through loss", "actions": [{"click": "#reset"}], "expect": [{"text": ["#step-out", "Point 1 of 5"]}]},
+    {"name": "open limits", "actions": [{"click": "details:nth-of-type(2) summary"}], "expect": [{"visible": "details[open] ul"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"text": ["#step-out", "Point 5 of 5"]}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

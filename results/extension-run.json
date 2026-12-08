@@ -1,0 +1,22 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- python3 -c '<prt.integrity.run_with_receipt wrapper>' running ./environment/.venv/bin/python -W ignore ./scripts/run_extension.py (receipt results/receipt-extension.json.gz); then environment/.venv/bin/python scripts/analyze_extension.py",
+ "started": "2026-12-05T23:49:22+0530",
+ "finished": "2026-12-06T00:17:14+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/seed100.json",
+  "results/extension/seed101.json",
+  "results/extension/seed102.json",
+  "results/extension/seed103.json",
+  "results/extension/seed104.json",
+  "results/extension/seed105.json",
+  "results/extension/seed106.json",
+  "results/extension/seed107.json",
+  "results/extension/progress.jsonl",
+  "results/extension-summary.json",
+  "results/receipt-extension.json.gz",
+  "results/extension-heavy.log"
+ ],
+ "receipts": 1
+}

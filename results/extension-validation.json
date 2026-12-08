@@ -1,0 +1,464 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension/seed100.json": "f2a01d1064abc3b2cac3a08c42902ae7e7173f986ce4fea26fb59bbfa8e83716",
+  "results/extension/seed101.json": "72209369c496cb0a68f74618efb27f56c17fbcd0672213349f866481b63950e0",
+  "results/extension/seed102.json": "e07ae6705207f0568b3e6a384e42829921b45385993930a25fb8b786a4777a67",
+  "results/extension/seed103.json": "c1124984b4e16ea2ce82bc6f47db06fb5f4b2977bfcdeb1ae2dbb1bba2ba23f5",
+  "results/extension/seed104.json": "40c5114756c5bc06a6566fe9fca2bff0a38e2b56597905cc7ada775043198256",
+  "results/extension/seed105.json": "59cf8375e0a56f80d98d355ad81b7b45786f8be42c3cc80244d059822e2f27ca",
+  "results/extension/seed106.json": "9aa0e7e7fe430902e022d18ea6f73164764e362dedfc0fde2ff548a02d2c2cf0",
+  "results/extension/seed107.json": "cb047a54460e0a22f12f9213a93b3c1dc1a533763687c54ccb5d24457b451ca6",
+  "results/extension/progress.jsonl": "4ce4dea4116838eb70bac2f1d9d942c772b0a016b352cd5940924b5a96d7a79f",
+  "results/extension-summary.json": "41a78d5d147daea8d71d044afd2000aa8ecf93d0b04c68b5cea2a144c2e04906",
+  "results/freeze.json": "8d1601137f0a97510d27b40322b3ba1ef3c2562a77008054276e090924d3c138"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "cohort membership is seeds 100 to 107 in order, no extras",
+   "ok": true,
+   "detail": "[100, 101, 102, 103, 104, 105, 106, 107]"
+  },
+  {
+   "name": "seed 100 settings match PROTOCOL.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 100 has exactly the two arms",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 100 fresh: 5 accuracies, each a count out of 8,000",
+   "ok": true,
+   "detail": "[7011, 7055, 6894, 6895, 7011]"
+  },
+  {
+   "name": "seed 100 fixed: 5 accuracies, each a count out of 8,000",
+   "ok": true,
+   "detail": "[6932, 6891, 6843, 6886, 6850]"
+  },
+  {
+   "name": "seed 100 init images: 10 training indices, one per class 0 to 9 in order",
+   "ok": true,
+   "detail": "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]"
+  },
+  {
+   "name": "seed 101 settings match PROTOCOL.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 101 has exactly the two arms",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 101 fresh: 5 accuracies, each a count out of 8,000",
+   "ok": true,
+   "detail": "[6946, 6882, 6880, 6991, 6945]"
+  },
+  {
+   "name": "seed 101 fixed: 5 accuracies, each a count out of 8,000",
+   "ok": true,
+   "detail": "[6818, 6887, 6826, 6881, 6811]"
+  },
+  {
+   "name": "seed 101 init images: 10 training indices, one per class 0 to 9 in order",
+   "ok": true,
+   "detail": "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]"
+  },
+  {
+   "name": "seed 102 settings match PROTOCOL.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 102 has exactly the two arms",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 102 fresh: 5 accuracies, each a count out of 8,000",
+   "ok": true,
+   "detail": "[7012, 6968, 6863, 6970, 7088]"
+  },
+  {
+   "name": "seed 102 fixed: 5 accuracies, each a count out of 8,000",
+   "ok": true,
+   "detail": "[6929, 7054, 6839, 6895, 7023]"
+  },
+  {
+   "name": "seed 102 init images: 10 training indices, one per class 0 to 9 in order",
+   "ok": true,
+   "detail": "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]"
+  },
+  {
+   "name": "seed 103 settings match PROTOCOL.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 103 has exactly the two arms",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 103 fresh: 5 accuracies, each a count out of 8,000",
+   "ok": true,
+   "detail": "[7057, 6986, 6951, 6845, 6866]"
+  },
+  {
+   "name": "seed 103 fixed: 5 accuracies, each a count out of 8,000",
+   "ok": true,
+   "detail": "[6922, 6881, 6950, 6800, 6791]"
+  },
+  {
+   "name": "seed 103 init images: 10 training indices, one per class 0 to 9 in order",
+   "ok": true,
+   "detail": "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]"
+  },
+  {
+   "name": "seed 104 settings match PROTOCOL.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 104 has exactly the two arms",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 104 fresh: 5 accuracies, each a count out of 8,000",
+   "ok": true,
+   "detail": "[6925, 6990, 6903, 6979, 7003]"
+  },
+  {
+   "name": "seed 104 fixed: 5 accuracies, each a count out of 8,000",
+   "ok": true,
+   "detail": "[6813, 6920, 6863, 6847, 6874]"
+  },
+  {
+   "name": "seed 104 init images: 10 training indices, one per class 0 to 9 in order",
+   "ok": true,
+   "detail": "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]"
+  },
+  {
+   "name": "seed 105 settings match PROTOCOL.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 105 has exactly the two arms",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 105 fresh: 5 accuracies, each a count out of 8,000",
+   "ok": true,
+   "detail": "[6906, 6932, 6971, 6979, 6751]"
+  },
+  {
+   "name": "seed 105 fixed: 5 accuracies, each a count out of 8,000",
+   "ok": true,
+   "detail": "[6870, 6930, 6960, 6971, 6710]"
+  },
+  {
+   "name": "seed 105 init images: 10 training indices, one per class 0 to 9 in order",
+   "ok": true,
+   "detail": "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]"
+  },
+  {
+   "name": "seed 106 settings match PROTOCOL.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 106 has exactly the two arms",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 106 fresh: 5 accuracies, each a count out of 8,000",
+   "ok": true,
+   "detail": "[6962, 6824, 6909, 6910, 6821]"
+  },
+  {
+   "name": "seed 106 fixed: 5 accuracies, each a count out of 8,000",
+   "ok": true,
+   "detail": "[6811, 6746, 6802, 6840, 6753]"
+  },
+  {
+   "name": "seed 106 init images: 10 training indices, one per class 0 to 9 in order",
+   "ok": true,
+   "detail": "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]"
+  },
+  {
+   "name": "seed 107 settings match PROTOCOL.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 107 has exactly the two arms",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 107 fresh: 5 accuracies, each a count out of 8,000",
+   "ok": true,
+   "detail": "[6845, 6965, 6969, 6982, 6773]"
+  },
+  {
+   "name": "seed 107 fixed: 5 accuracies, each a count out of 8,000",
+   "ok": true,
+   "detail": "[6745, 6912, 6923, 6902, 6765]"
+  },
+  {
+   "name": "seed 107 init images: 10 training indices, one per class 0 to 9 in order",
+   "ok": true,
+   "detail": "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]"
+  },
+  {
+   "name": "progress.jsonl lists each cohort seed once, in order",
+   "ok": true,
+   "detail": "[100, 101, 102, 103, 104, 105, 106, 107]"
+  },
+  {
+   "name": "seed 100 per-net accuracies equal progress.jsonl (order kept)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 101 per-net accuracies equal progress.jsonl (order kept)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 102 per-net accuracies equal progress.jsonl (order kept)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 103 per-net accuracies equal progress.jsonl (order kept)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 104 per-net accuracies equal progress.jsonl (order kept)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 105 per-net accuracies equal progress.jsonl (order kept)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 106 per-net accuracies equal progress.jsonl (order kept)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 107 per-net accuracies equal progress.jsonl (order kept)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary mean d matches summary",
+   "ok": true,
+   "detail": "0.859062 vs 0.859062"
+  },
+  {
+   "name": "primary sd and 95 % interval match summary",
+   "ok": true,
+   "detail": "[0.5489651861168303, 1.169159813883156] vs [0.5489651860404472, 1.1691598139595463]"
+  },
+  {
+   "name": "count of seeds with d > 0 matches summary",
+   "ok": true,
+   "detail": "8 of 8"
+  },
+  {
+   "name": "protocol verdict is tie, matching summary",
+   "ok": true,
+   "detail": "tie"
+  },
+  {
+   "name": "seed counts match summary",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "control and fixed arm means match summary",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mechanism h mean, interval and support match summary",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "per-seed d and h match summary",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no extra seed files in results/extension",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "train-images-idx3-ubyte.gz sha256 matches FEASIBILITY.md",
+   "ok": true,
+   "detail": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609"
+  },
+  {
+   "name": "train-labels-idx1-ubyte.gz sha256 matches FEASIBILITY.md",
+   "ok": true,
+   "detail": "3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c"
+  },
+  {
+   "name": "t10k-images-idx3-ubyte.gz sha256 matches FEASIBILITY.md",
+   "ok": true,
+   "detail": "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6"
+  },
+  {
+   "name": "t10k-labels-idx1-ubyte.gz sha256 matches FEASIBILITY.md",
+   "ok": true,
+   "detail": "f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6"
+  },
+  {
+   "name": "all 9 sealed files match results/freeze.json",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "extension receipt is readable gzip",
+   "ok": true,
+   "detail": "414 bytes"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap the seed 100 and 101 records",
+   "rejected": true
+  },
+  {
+   "name": "reorder: swap two per-net accuracies within seed 103 fresh",
+   "rejected": true
+  },
+  {
+   "name": "score change: seed 102 fixed net 2 plus 25 correct images",
+   "rejected": true
+  },
+  {
+   "name": "score change: seed 105 fresh held-out distance plus 0.5",
+   "rejected": true
+  },
+  {
+   "name": "membership change: drop seed 104",
+   "rejected": true
+  },
+  {
+   "name": "membership change: relabel seed 107 as 108",
+   "rejected": true
+  },
+  {
+   "name": "label flip: swap fresh and fixed arms for seed 106",
+   "rejected": true
+  },
+  {
+   "name": "label flip: rotate seed 100 init images so classes mismatch",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "per_seed": [
+   {
+    "seed": 100,
+    "fresh": 87.165,
+    "fixed": 86.005,
+    "d": 1.1600000000000108,
+    "h": 3.7818109130859376,
+    "fixed_lower_loss": true
+   },
+   {
+    "seed": 101,
+    "fresh": 86.61,
+    "fixed": 85.5575,
+    "d": 1.0524999999999949,
+    "h": 3.7258044433593724,
+    "fixed_lower_loss": true
+   },
+   {
+    "seed": 102,
+    "fresh": 87.25249999999998,
+    "fixed": 86.85000000000001,
+    "d": 0.402499999999975,
+    "h": 3.148682861328126,
+    "fixed_lower_loss": true
+   },
+   {
+    "seed": 103,
+    "fresh": 86.7625,
+    "fixed": 85.86,
+    "d": 0.9025000000000034,
+    "h": 3.084874572753904,
+    "fixed_lower_loss": true
+   },
+   {
+    "seed": 104,
+    "fresh": 86.99999999999999,
+    "fixed": 85.7925,
+    "d": 1.2074999999999818,
+    "h": 4.051331787109376,
+    "fixed_lower_loss": true
+   },
+   {
+    "seed": 105,
+    "fresh": 86.3475,
+    "fixed": 86.1025,
+    "d": 0.24499999999999034,
+    "h": 2.916218566894532,
+    "fixed_lower_loss": true
+   },
+   {
+    "seed": 106,
+    "fresh": 86.065,
+    "fixed": 84.88,
+    "d": 1.1850000000000023,
+    "h": 3.7678607177734413,
+    "fixed_lower_loss": true
+   },
+   {
+    "seed": 107,
+    "fresh": 86.335,
+    "fixed": 85.6175,
+    "d": 0.7174999999999869,
+    "h": 3.2081521606445307,
+    "fixed_lower_loss": true
+   }
+  ],
+  "primary_endpoint": 0.8590624999999932,
+  "sd": 0.3709205187772774,
+  "ci95": [
+   0.5489651861168303,
+   1.169159813883156
+  ],
+  "seeds_d_positive": 8,
+  "verdict": "tie",
+  "control_fresh_mean_acc": 86.69218749999999,
+  "fixed_mean_acc": 85.833125,
+  "mechanism_mean_h": 3.4605920028686525,
+  "mechanism_ci95": [
+   3.1122287108434126,
+   3.8089552948938925
+  ],
+  "mechanism_supported": true,
+  "fixed_lower_loss_count": 8
+ }
+}

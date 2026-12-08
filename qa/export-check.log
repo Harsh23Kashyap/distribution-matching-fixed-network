@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/seed-comparison-100-101.json"
+exit 0
+PASS export: 2 case(s), provenance matches data.json
+
